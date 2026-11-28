@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import '../models/course.dart';
 import '../widgets/course_card.dart';
-import 'course_detail_screen.dart';
+import 'course_detail.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

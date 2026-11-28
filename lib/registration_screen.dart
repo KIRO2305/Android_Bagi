@@ -59,10 +59,12 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     debugPrint('Status: SUCCESS');
     debugPrint('=============================');
 
+    userNameNotifier.value = nameController.text.trim();
+
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => HomeScreen(userName: nameController.text.trim()),
+        builder: (context) => const StudentHubHome(),
       ),
     );
   }
