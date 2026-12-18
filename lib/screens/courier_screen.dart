@@ -13,7 +13,7 @@ class CourierScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.watch<DeliveryStore>();
     final active = s.orders
-        .where((o) => o.worker == 'demo-courier' && o.status != 'delivered')
+        .where((o) => o.isActive)
         .length;
     return Scaffold(
       appBar: AppBar(
@@ -46,7 +46,7 @@ class CourierScreen extends StatelessWidget {
               child: const Text('Refresh dispatch'),
             ),
             for (final o in s.orders.where(
-              (o) => o.status == 'new' || o.worker == 'demo-courier',
+              (o) => o.isAvailable || o.isMine,
             ))
               Card(
                 child: ListTile(
@@ -81,7 +81,7 @@ class JobScreen extends StatelessWidget {
       }
       await s.send('/advance', {
         'id': id,
-        'worker': 'demo-courier',
+        'worker': Delivery.courierId,
         'expected': o.status,
         'photo': photo,
       });
@@ -132,7 +132,7 @@ class JobScreen extends StatelessWidget {
             onPressed: () => route(context, o),
             child: const Text('Open route in Maps'),
           ),
-          if (o.status != 'delivered')
+          if (!o.isDelivered)
             FilledButton(
               onPressed: s.busy ? null : () => advance(context, o),
               child: Text(
@@ -160,7 +160,7 @@ class EarningsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.watch<DeliveryStore>();
     final done = s.orders
-        .where((o) => o.worker == 'demo-courier' && o.status == 'delivered')
+        .where((o) => o.isMine && o.isDelivered)
         .toList();
     final now = DateTime.now();
     final today = done.where((o) {
@@ -175,9 +175,9 @@ class EarningsScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          Text('Today: ${today * 1000} KZT'),
+          Text('Today: ${today * Delivery.deliveryFee} KZT'),
           Text('Completed today: $today'),
-          Text('All time: ${done.length * 1000} KZT'),
+          Text('All time: ${done.length * Delivery.deliveryFee} KZT'),
           for (final o in done)
             ListTile(
               title: Text(o.address),

@@ -12,7 +12,19 @@ class Delivery {
   );
   final String id, address, items, status, worker, created, finished, photo;
   final double price;
-  factory Delivery.fromJson(Map<String, dynamic> j) => Delivery(
+  static const courierId = 'demo-courier';
+  static const deliveryFee = 1000;
+  bool get isDelivered => status == 'delivered';
+  bool get isMine => worker == courierId;
+  bool get isAvailable => status == 'new';
+  bool get isActive => isMine && !isDelivered;
+
+  factory Delivery.fromJson(Map<String, dynamic> j) {
+    final rawPrice = j['price'];
+    if (rawPrice is! num || !rawPrice.isFinite || rawPrice < 0) {
+      throw const FormatException('Invalid delivery price');
+    }
+    return Delivery(
     j['id'] as String,
     j['address'] as String,
     j['items'] as String,
@@ -23,6 +35,7 @@ class Delivery {
     j['finished'] as String,
     j['photo'] as String,
   );
+  }
   Map<String, dynamic> toJson() => {
     'id': id,
     'address': address,
