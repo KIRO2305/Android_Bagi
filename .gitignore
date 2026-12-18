@@ -20,3 +20,6 @@ android/.gradle/
 
 # Kotlin compiler session files
 **/.kotlin/
+
+server/*.db
+server/__pycache__/
