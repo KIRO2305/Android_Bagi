@@ -7,7 +7,7 @@ class DeliveryApi {
     'API_URL',
     defaultValue: 'http://10.0.2.2:8765',
   );
-  Future<dynamic> request(String path, [Map<String, dynamic>? data]) async {
+  Future<Object?> request(String path, [Map<String, dynamic>? data]) async {
     final uri = Uri.parse('$base$path');
     final response =
         await (data == null
@@ -24,7 +24,14 @@ class DeliveryApi {
     return jsonDecode(response.body);
   }
 
-  Future<List<Delivery>> load() async => (await request('/orders') as List)
-      .map((e) => Delivery.fromJson(Map<String, dynamic>.from(e as Map)))
-      .toList();
+  Future<List<Delivery>> load() async {
+    final payload = await request('/orders');
+    if (payload is! List) throw const FormatException('Expected an order list');
+    return payload.map((e) {
+      if (e is! Map<String, dynamic>) {
+        throw const FormatException('Invalid order object');
+      }
+      return Delivery.fromJson(e);
+    }).toList(growable: false);
+  }
 }
