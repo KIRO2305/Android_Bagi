@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/delivery_store.dart';
 import '../services/device_preferences.dart';
-import '../providers/kit_store.dart';
+import '../providers/theme_store.dart';
 import '../models/delivery.dart';
 import '../widgets/delivery_status.dart';
 
@@ -27,8 +27,8 @@ class CourierScreen extends StatelessWidget {
             icon: const Icon(Icons.analytics),
           ),
           IconButton(
-            onPressed: () => context.read<KitStore>().changeTheme(
-              !context.read<KitStore>().isDark,
+            onPressed: () => context.read<ThemeStore>().changeTheme(
+              !context.read<ThemeStore>().isDark,
             ),
             icon: const Icon(Icons.dark_mode),
           ),

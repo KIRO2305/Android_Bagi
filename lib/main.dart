@@ -4,8 +4,7 @@ import 'package:provider/provider.dart';
 import 'services/device_preferences.dart';
 
 import 'app.dart';
-import 'providers/kit_store.dart';
-import 'services/local_cache.dart';
+import 'providers/theme_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,9 +16,8 @@ Future<void> main() async {
   } catch (_) {
     debugPrint('Preferences unavailable. Starting in memory.');
   }
-  final cache = LocalCache(prefs);
   final deliveryPrefs = prefs ?? DevicePreferences.inMemory();
-  final kit = KitStore(cache);
+  final kit = ThemeStore(deliveryPrefs);
   runApp(
     MultiProvider(
       providers: [
