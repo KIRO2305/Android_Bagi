@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/services/device_preferences.dart';
+import 'package:campus_courier/services/device_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('theme and JSON survive reinitializing the preferences bridge', () async {
