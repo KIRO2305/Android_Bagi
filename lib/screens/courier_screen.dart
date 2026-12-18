@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/delivery_store.dart';
@@ -6,6 +5,7 @@ import '../services/device_preferences.dart';
 import '../providers/theme_store.dart';
 import '../models/delivery.dart';
 import '../widgets/delivery_status.dart';
+import '../widgets/delivery_proof.dart';
 
 class CourierScreen extends StatelessWidget {
   const CourierScreen({super.key});
@@ -144,10 +144,7 @@ class JobScreen extends StatelessWidget {
               ),
             ),
           if (o.photo.isNotEmpty)
-            Image.memory(
-              base64Decode(o.photo),
-              errorBuilder: (_, _, _) => const Text('Photo unavailable'),
-            ),
+            DeliveryProof(photo: o.photo),
         ],
       ),
     );
