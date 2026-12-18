@@ -7,14 +7,16 @@ import '../services/delivery_api.dart';
 class DeliveryStore extends ChangeNotifier {
   DeliveryStore(this.prefs) {
     try {
-      orders = (jsonDecode(prefs.getString('orders') ?? '[]') as List)
+      _orders = (jsonDecode(prefs.getString('orders') ?? '[]') as List)
           .map((e) => Delivery.fromJson(Map<String, dynamic>.from(e as Map)))
           .toList();
     } catch (_) {}
   }
   final DevicePreferences prefs;
   final api = DeliveryApi();
-  List<Delivery> orders = [];
+  List<Delivery> _orders = [];
+  List<Delivery> get orders => List.unmodifiable(_orders);
+  bool cacheFailed = false;
   bool busy = false;
   String? error;
   Future<void> refresh() async {
@@ -23,11 +25,13 @@ class DeliveryStore extends ChangeNotifier {
     error = null;
     notifyListeners();
     try {
-      orders = await api.load();
-      await prefs.setString(
+      _orders = await api.load();
+      try {
+        cacheFailed = !await prefs.setString(
         'orders',
-        jsonEncode(orders.map((e) => e.toJson()).toList()),
-      );
+        jsonEncode(_orders.map((e) => e.toJson()).toList()),
+        );
+      } catch (_) { cacheFailed = true; }
     } catch (e) {
       error = e.toString();
     } finally {
