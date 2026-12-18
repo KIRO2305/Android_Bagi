@@ -1,14 +1,11 @@
 import 'providers/delivery_store.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 import 'services/device_preferences.dart';
 
 import 'app.dart';
-import 'providers/catalog.dart';
 import 'providers/kit_store.dart';
 import 'services/local_cache.dart';
-import 'services/product_api.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,9 +27,6 @@ Future<void> main() async {
           create: (_) => DeliveryStore(deliveryPrefs)..refresh(),
         ),
         ChangeNotifierProvider(create: (_) => kit),
-        ChangeNotifierProvider(
-          create: (_) => Catalog(ProductApi(http.Client()), cache)..load(),
-        ),
       ],
       child: const CampusApp(),
     ),
