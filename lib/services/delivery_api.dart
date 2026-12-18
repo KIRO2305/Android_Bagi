@@ -27,11 +27,13 @@ class DeliveryApi {
   Future<List<Delivery>> load() async {
     final payload = await request('/orders');
     if (payload is! List) throw const FormatException('Expected an order list');
-    return payload.map((e) {
-      if (e is! Map<String, dynamic>) {
-        throw const FormatException('Invalid order object');
-      }
-      return Delivery.fromJson(e);
-    }).toList(growable: false);
+    return payload
+        .map((e) {
+          if (e is! Map<String, dynamic>) {
+            throw const FormatException('Invalid order object');
+          }
+          return Delivery.fromJson(e);
+        })
+        .toList(growable: false);
   }
 }

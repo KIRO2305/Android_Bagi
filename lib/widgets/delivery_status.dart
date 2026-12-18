@@ -17,17 +17,30 @@ class DeliveryStatus extends StatelessWidget {
       return Card(
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: Column(children: [
-            Text(state.orders.isEmpty ? 'Dispatch unavailable' : 'Showing saved orders'),
-            Text(state.error!, maxLines: 5, overflow: TextOverflow.ellipsis),
-            FilledButton(onPressed: () => context.read<DeliveryStore>().refresh(), child: const Text('Retry')),
-          ]),
+          child: Column(
+            children: [
+              Text(
+                state.orders.isEmpty
+                    ? 'Dispatch unavailable'
+                    : 'Showing saved orders',
+              ),
+              Text(state.error!, maxLines: 5, overflow: TextOverflow.ellipsis),
+              FilledButton(
+                onPressed: () => context.read<DeliveryStore>().refresh(),
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
         ),
       );
     }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Text(state.cacheFailed ? 'Connected • offline cache unavailable' : 'Connected • orders loaded'),
+      child: Text(
+        state.cacheFailed
+            ? 'Connected • offline cache unavailable'
+            : 'Connected • orders loaded',
+      ),
     );
   }
 }

@@ -12,27 +12,35 @@ class CourierScreen extends StatefulWidget {
   @override
   State<CourierScreen> createState() => _CourierScreenState();
 }
+
 class _CourierScreenState extends State<CourierScreen> {
   Timer? _debounce;
   String _query = '';
   @override
-  void dispose() { _debounce?.cancel(); super.dispose(); }
+  void dispose() {
+    _debounce?.cancel();
+    super.dispose();
+  }
+
   void _search(String value) {
     _debounce?.cancel();
     _debounce = Timer(const Duration(milliseconds: 350), () {
       if (mounted) setState(() => _query = value.trim().toLowerCase());
     });
   }
+
   @override
   Widget build(BuildContext context) {
     final s = context.watch<DeliveryStore>();
-    final active = s.orders
-        .where((o) => o.isActive)
-        .length;
-    final visible = s.orders.where((o) =>
-      (o.isAvailable || o.isMine) &&
-      (o.address.toLowerCase().contains(_query) || o.items.toLowerCase().contains(_query))
-    ).toList();
+    final active = s.orders.where((o) => o.isActive).length;
+    final visible = s.orders
+        .where(
+          (o) =>
+              (o.isAvailable || o.isMine) &&
+              (o.address.toLowerCase().contains(_query) ||
+                  o.items.toLowerCase().contains(_query)),
+        )
+        .toList();
     return Scaffold(
       appBar: AppBar(
         title: Text('Courier • $active active'),
@@ -64,8 +72,18 @@ class _CourierScreenState extends State<CourierScreen> {
               child: const Text('Refresh dispatch'),
             ),
             const SizedBox(height: 12),
-            TextField(onChanged: _search, decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Search address or items')),
-            if (visible.isEmpty && !s.busy) const Padding(padding: EdgeInsets.all(16), child: Text('No matching orders')),
+            TextField(
+              onChanged: _search,
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.search),
+                hintText: 'Search address or items',
+              ),
+            ),
+            if (visible.isEmpty && !s.busy)
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text('No matching orders'),
+              ),
             for (final o in visible)
               Card(
                 child: ListTile(
@@ -85,4 +103,3 @@ class _CourierScreenState extends State<CourierScreen> {
     );
   }
 }
-

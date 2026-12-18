@@ -25,16 +25,16 @@ class Delivery {
       throw const FormatException('Invalid delivery price');
     }
     return Delivery(
-    j['id'] as String,
-    j['address'] as String,
-    j['items'] as String,
-    (j['price'] as num).toDouble(),
-    j['status'] as String,
-    j['worker'] as String,
-    j['created'] as String,
-    j['finished'] as String,
-    j['photo'] as String,
-  );
+      j['id'] as String,
+      j['address'] as String,
+      j['items'] as String,
+      (j['price'] as num).toDouble(),
+      j['status'] as String,
+      j['worker'] as String,
+      j['created'] as String,
+      j['finished'] as String,
+      j['photo'] as String,
+    );
   }
   Map<String, dynamic> toJson() => {
     'id': id,

@@ -28,10 +28,12 @@ class DeliveryStore extends ChangeNotifier {
       _orders = await api.load();
       try {
         cacheFailed = !await prefs.setString(
-        'orders',
-        jsonEncode(_orders.map((e) => e.toJson()).toList()),
+          'orders',
+          jsonEncode(_orders.map((e) => e.toJson()).toList()),
         );
-      } catch (_) { cacheFailed = true; }
+      } catch (_) {
+        cacheFailed = true;
+      }
     } catch (e) {
       error = e.toString();
     } finally {

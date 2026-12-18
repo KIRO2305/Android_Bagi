@@ -5,6 +5,7 @@ import '../services/device_preferences.dart';
 import '../models/delivery.dart';
 import '../widgets/delivery_status.dart';
 import '../widgets/delivery_proof.dart';
+
 class JobScreen extends StatelessWidget {
   const JobScreen({super.key, required this.id});
   final String id;
@@ -81,11 +82,9 @@ class JobScreen extends StatelessWidget {
                     : 'Take photo and complete',
               ),
             ),
-          if (o.photo.isNotEmpty)
-            DeliveryProof(photo: o.photo),
+          if (o.photo.isNotEmpty) DeliveryProof(photo: o.photo),
         ],
       ),
     );
   }
 }
-

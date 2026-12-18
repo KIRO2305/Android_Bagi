@@ -2,14 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/delivery_store.dart';
 import '../models/delivery.dart';
+
 class EarningsScreen extends StatelessWidget {
   const EarningsScreen({super.key});
   @override
   Widget build(BuildContext context) {
     final s = context.watch<DeliveryStore>();
-    final done = s.orders
-        .where((o) => o.isMine && o.isDelivered)
-        .toList();
+    final done = s.orders.where((o) => o.isMine && o.isDelivered).toList();
     final now = DateTime.now();
     final today = done.where((o) {
       final d = DateTime.tryParse(o.finished)?.toLocal();
