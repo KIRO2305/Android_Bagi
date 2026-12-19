@@ -1,17 +1,49 @@
-# newproj
+# Campus Delivery & Store Ecosystem
 
-A new Flutter project.
+Полноценная экосистема доставки внутри кампуса, включающая два мобильных приложения на **Flutter** (для студентов-покупателей и для курьеров) и легкий **Python** бэкенд для синхронизации заказов в реальном времени.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 📱 Скриншоты приложений
 
-A few resources to get you started if this is your first Flutter project:
+| Приложение курьера | Campus Store (Светлая тема) | Campus Store (Темная тема) |
+| :---: | :---: | :---: |
+| СЮДА_1 | СЮДА_2 | СЮДА_3 |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 🧩 Архитектура проекта
+
+* **`campus_store/`** — клиентское приложение для студентов (каталог товаров, контроль семестрового бюджета `Semester Budget`, корзина, диплинки, светлая и темная темы).
+* **`campus_courier/`** — приложение для курьеров кампуса (выход на линию, демо-карта маршрута, прием заказов из Campus Store, учет заработка в `₸` и история доставок).
+* **`campus_server/`** — легкий HTTP-сервер на Python (`server.py`) и база данных SQLite (`orders.db`).
+
+---
+
+## 🚀 Быстрый запуск
+
+### 1. Запуск сервера
+<img width="253" height="477" alt="image" src="https://github.com/user-attachments/assets/d67227ee-db7b-446d-ad9f-7d3d6370d212" />
+
+```bash
+cd campus_server/server
+python server.py
+```
+
+### 2. Запуск Campus Store (Магазин)
+<img width="252" height="490" alt="image" src="https://github.com/user-attachments/assets/0a4f5cd2-8f1e-4b18-a499-4b00b230eacb" />
+
+```bash
+cd campus_store
+flutter pub get
+flutter run
+```
+
+### 3. Запуск Campus Courier (Курьер)
+<img width="221" height="419" alt="image" src="https://github.com/user-attachments/assets/ce413c68-1223-49e6-ba5f-824c64d00c33" />
+
+```bash
+cd campus_courier
+flutter pub get
+flutter run
+```
