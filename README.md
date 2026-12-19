@@ -8,7 +8,8 @@
 
 | Приложение курьера | Campus Store (Светлая тема) | Campus Store (Темная тема) |
 | :---: | :---: | :---: |
-| СЮДА_1 | СЮДА_2 | СЮДА_3 |
+| 
+<img width="253" height="477" alt="image" src="https://github.com/user-attachments/assets/d67227ee-db7b-446d-ad9f-7d3d6370d212" /> | <img width="252" height="490" alt="image" src="https://github.com/user-attachments/assets/0a4f5cd2-8f1e-4b18-a499-4b00b230eacb" /> | <img width="221" height="419" alt="image" src="https://github.com/user-attachments/assets/ce413c68-1223-49e6-ba5f-824c64d00c33" /> |
 
 ---
 
