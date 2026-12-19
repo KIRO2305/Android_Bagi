@@ -20,9 +20,9 @@
 
 ---
 
-## 🚀 Быстрый запуск
+## 
 
-### 1. Запуск сервера
+### 1. Курьерка 
 <img width="253" height="477" alt="image" src="https://github.com/user-attachments/assets/d67227ee-db7b-446d-ad9f-7d3d6370d212" />
 
 ```bash
@@ -30,7 +30,7 @@ cd campus_server/server
 python server.py
 ```
 
-### 2. Запуск Campus Store (Магазин)
+### 2. Кампуска 
 <img width="252" height="490" alt="image" src="https://github.com/user-attachments/assets/0a4f5cd2-8f1e-4b18-a499-4b00b230eacb" />
 
 ```bash
@@ -39,7 +39,7 @@ flutter pub get
 flutter run
 ```
 
-### 3. Запуск Campus Courier (Курьер)
+### 3. Темная тема и сохранение краш тесты бро
 <img width="221" height="419" alt="image" src="https://github.com/user-attachments/assets/ce413c68-1223-49e6-ba5f-824c64d00c33" />
 
 ```bash
